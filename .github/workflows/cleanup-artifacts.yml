@@ -1,0 +1,20 @@
+name: Cleanup Old Artifacts
+
+on:
+  schedule:
+    # 每天 UTC 时间凌晨 5 点执行
+    - cron: '0 5 * * *'
+  workflow_dispatch: # 允许手动触发测试
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # 需要写入权限以删除 artifacts
+    steps:
+      - name: Delete old artifacts
+        uses: kolpav/purge-artifacts-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          expire-in: 1days # 只保留最近 1 天的产物，其余删除
+          #expire-in: 0 #删除所有产物
